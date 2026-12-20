@@ -212,7 +212,7 @@ tools/make-assets.ps1            生成所有图标 / 磁贴图 / 启动图
 配置锁屏文字与磁贴。旧系统按设备可用能力降级。
 
 - [贡献指南](CONTRIBUTING.md)
-- [MobileCore 开放 API 与客户端指南](https://github.com/WindowsPhoneBase/MobileCore-Docs-Public)
+- [MobileCore 开放 API 与客户端指南](https://github.com/WPBase-MobileCore/MobileCore-Docs-Public)
 
 ## 许可证
 
