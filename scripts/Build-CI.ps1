@@ -58,6 +58,13 @@ try {
     }
     & $MSBuild @options
     if ($LASTEXITCODE -ne 0) { throw "Build failed for $Architecture $Configuration" }
+    if (!$CheckOnly) {
+        Get-ChildItem -LiteralPath (Join-Path $projectDir 'AppPackages') -Recurse -File -Filter '.Screenlocker.CI_*.appx' |
+            ForEach-Object {
+                $name = $_.Name -replace '^\.Screenlocker\.CI_', 'Screenlocker_'
+                Move-Item -LiteralPath $_.FullName -Destination (Join-Path $_.DirectoryName $name)
+            }
+    }
     Write-Host "Screenlocker CI used Windows Mobile extension SDK $($extension.Name) with UAP SDK $TargetSdk."
 } finally {
     Remove-Item -LiteralPath $temporaryProject -Force -ErrorAction SilentlyContinue
