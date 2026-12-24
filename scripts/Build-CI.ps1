@@ -52,7 +52,7 @@ try {
             $options += @(
                 '/p:GenerateAppxPackageOnBuild=true',
             '/p:AppxBundle=Never',
-            '/p:AppxBundlePlatforms=' + $Architecture,
+            ('/p:AppxBundlePlatforms=' + $Architecture),
             '/p:UapAppxPackageBuildMode=SideloadOnly'
         )
     }
