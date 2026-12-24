@@ -231,6 +231,7 @@ tools/make-assets.ps1            生成所有图标 / 磁贴图 / 启动图
 - 支持范围：Windows 10 Mobile 10.0.10586.0 及以上；x86 用于桌面开发。
 - CI 架构：ARM、x86；最低系统版本以 `Package.appxmanifest` 为准。
 - CI 先执行 Debug/x86 编译检查，再构建 ARM 与 x86 Release 未签名包并校验架构和最低系统版本。
+- Hosted runner 缺少历史 Windows Mobile 扩展 SDK 时，CI 用临时工程覆盖层选择不高于目标 UAP SDK 的已安装扩展 SDK；源码工程和包最低系统版本不变。
 - CI 只构建和上传未签名包，不读取或生成签名证书；手机侧载仍按 README 的证书和部署说明操作。
 - 发布入口：[GitHub Releases](https://github.com/WPBase-MobileCore/Screenlocker-UWP/releases)；问题与讨论：[Issues](https://github.com/WPBase-MobileCore/Screenlocker-UWP/issues)。
 - 贡献前请阅读 [CONTRIBUTING](CONTRIBUTING.md)、[AGENTS](AGENTS.md) 和 [CHANGELOG](CHANGELOG.md)。

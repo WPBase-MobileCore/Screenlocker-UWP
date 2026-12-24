@@ -14,6 +14,7 @@
 - 清单最低系统版本：`10.0.10586.0`。
 - 本地测试或编译检查：`MSBuild Debug/x86 编译检查`。
 - CI 先执行 Debug/x86 编译检查，再构建 ARM 与 x86 Release 未签名包并校验架构和最低系统版本。
+- Hosted runner 缺少历史 Windows Mobile 扩展 SDK 时，`scripts/Build-CI.ps1` 会生成临时工程覆盖层，选择不高于目标 UAP SDK 的已安装扩展 SDK；不要提交临时工程，也不要修改源码清单的最低系统版本。
 
 Windows 构建需要带 UWP 工作负载的 MSBuild、对应 Windows SDK 和 PowerShell。不要在没有真机证据时把桌面调试结果写成手机验收结论。
 

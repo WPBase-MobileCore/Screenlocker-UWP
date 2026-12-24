@@ -16,10 +16,12 @@ concurrency:
 jobs:
   uwp:
     name: Unsigned UWP packages
-    uses: WPBase-MobileCore/.github/.github/workflows/uwp-ci.yml@d1de92fed7adb660e4b9ef229e7feec058db7f8f
+    uses: WPBase-MobileCore/.github/.github/workflows/uwp-ci.yml@4938034de43775650eeb49aa954977c270b7af61
     with:
       project: Screenlocker/Screenlocker.csproj
       expected-min-version: 10.0.10586.0
       architectures: '["ARM", "x86"]'
-      test-command: '& $env:MSBUILD_PATH Screenlocker/Screenlocker.csproj /t:Build /nologo /v:minimal /p:Configuration=Debug /p:Platform=x86 /p:AppxPackageSigningEnabled=false'
+      test-command: './scripts/Build-CI.ps1 -CheckOnly'
+      build-script: scripts/Build-CI.ps1
+      build-script-args: '{"Architecture":"{arch}","Configuration":"{configuration}","MSBuild":"{msbuild}","TargetSdk":"{target-sdk}"}'
       artifact-name: screenlocker
