@@ -1,5 +1,11 @@
 # 锁屏文字（Screenlocker）
 
+[![UWP CI](https://github.com/WPBase-MobileCore/Screenlocker-UWP/actions/workflows/uwp-ci.yml/badge.svg)](https://github.com/WPBase-MobileCore/Screenlocker-UWP/actions/workflows/uwp-ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Issues](https://img.shields.io/github/issues/WPBase-MobileCore/Screenlocker-UWP.svg)](https://github.com/WPBase-MobileCore/Screenlocker-UWP/issues)
+[![Latest release](https://img.shields.io/github/v/release/WPBase-MobileCore/Screenlocker-UWP.svg)](https://github.com/WPBase-MobileCore/Screenlocker-UWP/releases)
+
+
 Windows 10 Mobile 上的小工具：**把自己写的文字显示到锁屏的"详细状态"和动态磁贴上**。
 设置页里写模板（支持换行，最多三行），插入占位符，磁贴和锁屏就会跟着刷新。
 
@@ -69,12 +75,12 @@ Windows 10 Mobile 上的小工具：**把自己写的文字显示到锁屏的"�
   /p:UapAppxPackageBuildMode=SideloadOnly
 ```
 
-产物在 `Screenlocker\AppPackages\Screenlocker_1.0.0.0_ARM_Test\`：
+产物在 `Screenlocker\AppPackages\Screenlocker_1.0.2.1_ARM_Test\`：
 
 | 文件 | 用途 |
 |------|------|
-| `Screenlocker_1.0.0.0_ARM.appx` | 侧载包 |
-| `Screenlocker_1.0.0.0_ARM.cer` | 配套证书（本机已信任的话不用再装） |
+| `Screenlocker_1.0.2.1_ARM.appx` | 侧载包 |
+| `Screenlocker_1.0.2.1_ARM.cer` | 配套证书（本机已信任的话不用再装） |
 | `Add-AppDevPackage.ps1` | 手机上直接跑这个装 |
 | `Dependencies\arm\` | .NET Native 运行时依赖，手机没装过就一起装 |
 
@@ -219,3 +225,15 @@ tools/make-assets.ps1            生成所有图标 / 磁贴图 / 启动图
 本项目原创代码及项目文档采用 MIT 许可证。第三方代码、依赖、二进制、素材及商标仍按各自条款处理。对第三方组件的许可、版权声明或提供对应源码的义务继续适用。
 
 - [MIT 许可证](LICENSE)
+
+## 持续集成、贡献与安全
+
+- 支持范围：Windows 10 Mobile 10.0.10586.0 及以上；x86 用于桌面开发。
+- CI 架构：ARM、x86；最低系统版本以 `Package.appxmanifest` 为准。
+- CI 先执行 Debug/x86 编译检查，再构建 ARM 与 x86 Release 未签名包并校验架构和最低系统版本。
+- Hosted runner 缺少历史 Windows Mobile 扩展 SDK 时，CI 用临时工程覆盖层选择不高于目标 UAP SDK 的已安装扩展 SDK；源码工程和包最低系统版本不变。
+- CI 只构建和上传未签名包，不读取或生成签名证书；手机侧载仍按 README 的证书和部署说明操作。
+- 发布入口：[GitHub Releases](https://github.com/WPBase-MobileCore/Screenlocker-UWP/releases)；问题与讨论：[Issues](https://github.com/WPBase-MobileCore/Screenlocker-UWP/issues)。
+- 贡献前请阅读 [CONTRIBUTING](CONTRIBUTING.md)、[AGENTS](AGENTS.md) 和 [CHANGELOG](CHANGELOG.md)。
+- 安全漏洞请按 [SECURITY](SECURITY.md) 私下报告，不要在公开 issue 中提交凭据或真实用户数据。
+- 代码所有者：[@Jimmyxiao2009](https://github.com/Jimmyxiao2009)。
