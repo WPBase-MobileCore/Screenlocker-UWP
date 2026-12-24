@@ -59,6 +59,11 @@ try {
     & $MSBuild @options
     if ($LASTEXITCODE -ne 0) { throw "Build failed for $Architecture $Configuration" }
     if (!$CheckOnly) {
+        Get-ChildItem -LiteralPath (Join-Path $projectDir 'AppPackages') -Directory -Filter '.Screenlocker.CI_*' |
+            ForEach-Object {
+                $name = $_.Name -replace '^\.Screenlocker\.CI_', 'Screenlocker_'
+                Move-Item -LiteralPath $_.FullName -Destination (Join-Path $_.Parent.FullName $name)
+            }
         Get-ChildItem -LiteralPath (Join-Path $projectDir 'AppPackages') -Recurse -File -Filter '.Screenlocker.CI_*.appx' |
             ForEach-Object {
                 $name = $_.Name -replace '^\.Screenlocker\.CI_', 'Screenlocker_'
